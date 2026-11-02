@@ -1,0 +1,44 @@
+# Previous versions and utilities
+v1/
+v2/
+tools/
+
+# Medical imaging data
+data/
+*.nii
+*.nii.gz
+*.dcm
+*.npy
+*.npz
+
+# Model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Patient manifests
+manifest*.csv
+
+# Experiment outputs
+results/
+validation_results/
+figures/
+runs/
+logs/
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local and temporary files
+.vscode/
+.idea/
+.DS_Store
+*_backup.py
+*.bak
