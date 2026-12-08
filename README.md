@@ -3,7 +3,7 @@
 Research implementation of an integrated non-contrast head CT framework for three-class stroke classification, lesion segmentation and lesion volume estimation.
 
 <p align="center">
-  <img src="assets/framework.png" width="95%"
+  <img src="assets/framework.png" width="80%"
        alt="Overview of the stroke CT analysis framework">
 </p>
 
@@ -14,6 +14,13 @@ Research implementation of an integrated non-contrast head CT framework for thre
 ## Overview
 
 StrokeTransformer combines a ResNet18 slice encoder, physical-spacing-aware inter-slice transformer and U-Net-style decoder with two lesion output channels. StrokeMILClassifier transfers segmentation-informed features into an attention-based multiple-instance classifier. Classes are `normal`, `ischemic`, and `hemorrhagic`.
+
+| Item | Description | Download |
+|---|---|---|
+| Publication | Currently under review | [medRxiv](https://www.medrxiv.org/content/10.64898/2026.08.26.26360026v1) |
+| BGD-SCT | Collected 521 patient cohort | |
+| StrokeTransformer | Lesion segmentation model | [seg.pt](https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/seg.pt) |
+| StrokeMILClassifier | Stroke classification model | [cls.pt](https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/cls.pt) |
 
 ## Installation
 
@@ -35,17 +42,6 @@ Inputs must be calibrated Hounsfield units (HU), stored as `.npy`, `.nii` or `.n
 
 The CSV examples are fictional placeholders, not actual study splits. Spacing is in mm. For .npy segmentation evaluation, the default in-plane spacing is 0.5 mm; override with `--spacing-xy` for other isotropic grids. NIfTI evaluation uses header in-plane spacing unless overridden. Ensure manifest z spacing matches actual voxel spacing.
 
-## Model architecture
-<p align="center">
-  <img src="assets/architecture.png" width="95%"
-       alt="Detailed model architectures">
-</p>
-
-<p align="center">
-  <em>Detailed architectures of StrokeTransformer
-  and StrokeMILClassifier.</em>
-</p>
-
 ### Segmentation manifest
 
 ```csv
@@ -59,6 +55,17 @@ AISD,example_001,data/images/example_001.npy,data/masks/example_001.npy,ischemic
 dataset,patient_id,image,subtype,split,spacing_z
 CQ500,example_002,data/images/example_002.npy,normal,train,5.0
 ```
+
+## Model architecture
+<p align="center">
+  <img src="assets/architecture.png" width="80%"
+       alt="Detailed model architectures">
+</p>
+
+<p align="center">
+  <em>Detailed architectures of StrokeTransformer
+  and StrokeMILClassifier.</em>
+</p>
 
 ## Training
 
