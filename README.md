@@ -2,6 +2,15 @@
 
 Research implementation of an integrated non-contrast head CT framework for three-class stroke classification, lesion segmentation and lesion volume estimation.
 
+<p align="center">
+  <img src="assets/framework.png" width="95%"
+       alt="Overview of the stroke CT analysis framework">
+</p>
+
+<p align="center">
+  <em>Overview of the integrated stroke CT analysis framework.</em>
+</p>
+
 ## Overview
 
 StrokeTransformer combines a ResNet18 slice encoder, physical-spacing-aware inter-slice transformer and U-Net-style decoder with two lesion output channels. StrokeMILClassifier transfers segmentation-informed features into an attention-based multiple-instance classifier. Classes are `normal`, `ischemic`, and `hemorrhagic`.
@@ -25,6 +34,17 @@ CUDA GPU recommended.
 Inputs must be calibrated Hounsfield units (HU), stored as `.npy`, `.nii` or `.nii.gz` arrays in `(H,W,D)` order, with axial slices on the last axis. DICOM conversion and orientation correction are not implemented. Prepare volumes on the intended in-plane grid (0.5 x 0.5 mm for the study's preprocessed inputs), preserving native axial spacing. Resample masks with nearest-neighbour interpolation and keep image and mask geometry identical. Masks must be binary (0 for background, 1 for lesion). Do not supply pre-normalised PNG/JPEG intensities. The loader internally clips and scales [0,80], [20,50] and [-100,300] HU to [0,1].
 
 The CSV examples are fictional placeholders, not actual study splits. Spacing is in mm. For .npy segmentation evaluation, the default in-plane spacing is 0.5 mm; override with `--spacing-xy` for other isotropic grids. NIfTI evaluation uses header in-plane spacing unless overridden. Ensure manifest z spacing matches actual voxel spacing.
+
+## Model architecture
+<p align="center">
+  <img src="assets/architecture.png" width="95%"
+       alt="Detailed model architectures">
+</p>
+
+<p align="center">
+  <em>Detailed architectures of StrokeTransformer
+  and StrokeMILClassifier.</em>
+</p>
 
 ### Segmentation manifest
 
