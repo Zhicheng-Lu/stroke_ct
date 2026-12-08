@@ -1,0 +1,2 @@
+dataset,patient_id,image,subtype,split,spacing_z
+CQ500,example_002,data/images/example_002.npy,normal,train,5.0

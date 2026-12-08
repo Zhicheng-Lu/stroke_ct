@@ -1,0 +1,2 @@
+dataset,patient_id,image,mask,subtype,split,spacing_z
+AISD,example_001,data/images/example_001.npy,data/masks/example_001.npy,ischemic,train,5.0

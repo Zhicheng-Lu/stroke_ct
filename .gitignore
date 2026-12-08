@@ -20,6 +20,8 @@ checkpoints/
 # Patient manifests
 manifest*.csv
 
+prepare_manifest.py
+
 # Experiment outputs
 results/
 validation_results/
@@ -44,3 +46,4 @@ venv/
 .DS_Store
 *_backup.py
 *.bak
+*.log
