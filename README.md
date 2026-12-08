@@ -18,7 +18,7 @@ StrokeTransformer combines a ResNet18 slice encoder, physical-spacing-aware inte
 | Item | Description | Link |
 |---|---|---|
 | Publication | Currently under review | [![medRxiv](https://img.shields.io/badge/medRxiv-Preprint-b31b1b)](https://doi.org/10.64898/2026.08.26.26360026) |
-| BGD-SCT | Collected 521 patient cohort | [![DOI](https://zenodo.org/badge/DOI/YOUR_ZENODO_DOI.svg)](https://zenodo.org/records/24966348) |
+| BGD-SCT | Collected 521 patient cohort | [![DOI](https://zenodo.org/badge/DOI/Dataset.svg)](https://zenodo.org/records/24966348) |
 | StrokeTransformer | Lesion segmentation model | [seg.pt](https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/seg.pt) |
 | StrokeMILClassifier | Stroke classification model | [cls.pt](https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/cls.pt) |
 
