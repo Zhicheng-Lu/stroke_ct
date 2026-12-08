@@ -15,9 +15,9 @@ Research implementation of an integrated non-contrast head CT framework for thre
 
 StrokeTransformer combines a ResNet18 slice encoder, physical-spacing-aware inter-slice transformer and U-Net-style decoder with two lesion output channels. StrokeMILClassifier transfers segmentation-informed features into an attention-based multiple-instance classifier. Classes are `normal`, `ischemic`, and `hemorrhagic`.
 
-| Item | Description | Download |
+| Item | Description | Link |
 |---|---|---|
-| Publication | Currently under review | [medRxiv](https://www.medrxiv.org/content/10.64898/2026.08.26.26360026v1) |
+| Publication | Currently under review | [![medRxiv](https://img.shields.io/badge/medRxiv-Preprint-b31b1b)](https://doi.org/10.64898/2026.08.26.26360026) |
 | BGD-SCT | Collected 521 patient cohort | |
 | StrokeTransformer | Lesion segmentation model | [seg.pt](https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/seg.pt) |
 | StrokeMILClassifier | Stroke classification model | [cls.pt](https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/cls.pt) |
@@ -85,7 +85,7 @@ Use `--resume` with a different output checkpoint to continue segmentation train
 
 ### Stage 2: classification
 
-V6B training configuration:
+Example training configuration:
 
 ```bash
 python -u train.py --task cls --manifest manifest_cls.csv \
@@ -122,6 +122,18 @@ python -u validate.py --task cls --manifest manifest_cls.csv \
 
 ## Integrated inference
 
+Download both checkpoints and place them in the `checkpoints/` directory. Alternatively, download the pretrained weights using:
+
+```bash
+mkdir -p checkpoints
+
+wget -P checkpoints/ \
+    https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/seg.pt
+
+wget -P checkpoints/ \
+    https://github.com/Zhicheng-Lu/stroke_ct/releases/download/v1.0.0/cls.pt
+```
+
 Place images in `test_input/images/`, optional matching binary masks in `test_input/masks/` (must be same filename), and for NPY inputs supply `test_input/metadata.csv`:
 
 ```csv
@@ -140,13 +152,21 @@ python -u test.py --input test_input --output test_output \
 
 Use `--skip-3d` to disable surface rendering. Outputs include `results.csv` with class probabilities and predicted volume (mL), per-case prediction masks, original CT slices, prediction overlays, optional reference overlays and 3D surfaces. The display window is [0,80] HU. In test.py, blue denotes reference-only, vermilion prediction-only and green intersection. The classifier selects the segmentation head; normal predictions produce an empty mask. This differs from reference-guided segmentation evaluation.
 
-## Data and pretrained weights
+## Citation
 
-BGD-SCT (Bangladesh Stroke CT Dataset) is planned for release following publication, subject to institutional ethics approvals, data-sharing permissions and de-identification requirements: . BGD-SCT does not include pixel-level lesion annotations in the current study. Model weights can be downloaded at: .
+If you find this repository useful in your research, please cite
+our associated preprint:
 
-## Citation and licence
-
-Manuscript citation and DOI will be added following publication. Code licence will be specified following institutional approval. Dataset and model-weight access terms are separate from the source-code licence.
+```bibtex
+@article{lu2026clinically,
+  title={Clinically Generalisable End-to-End Graph Learning for CT Image-Based Multitask Stroke Diagnosis},
+  author={Lu, Zhicheng and Uddin, Shahadat and Uribe, Sergio and White, Sam and Martins, Rodrigo Tomazini and Chau, Shayne and Mosaddek, Abu Syed Md and Islam, Md Siddiqul and Nahar, Nusratun and Azad, AKM and others},
+  journal={medRxiv},
+  pages={2026--08},
+  year={2026},
+  publisher={Cold Spring Harbor Laboratory Press}
+}
+```
 
 ## Disclaimer
 
