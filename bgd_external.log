@@ -1,0 +1,1007 @@
+SKIP exam_0001 3 Non-axial series
+SKIP exam_0001 4 Non-axial series
+SKIP exam_0001 5 Non-axial series
+SKIP exam_0001 6 Non-axial series
+SKIP exam_0001 7 Non-axial series
+[1/530] exam_0001
+SKIP exam_0002 10 Non-axial series
+SKIP exam_0002 11 Non-axial series
+SKIP exam_0002 12 Non-axial series
+[2/530] exam_0002
+SKIP exam_0003 15 Non-axial series
+SKIP exam_0003 16 Non-axial series
+SKIP exam_0003 17 Non-axial series
+[3/530] exam_0003
+SKIP exam_0004 20 Non-axial series
+SKIP exam_0004 21 Non-axial series
+SKIP exam_0004 22 Non-axial series
+SKIP exam_0004 23 Non-axial series
+SKIP exam_0004 24 Non-axial series
+[4/530] exam_0004
+SKIP exam_0005 27 Non-axial series
+SKIP exam_0005 28 Non-axial series
+SKIP exam_0005 29 Non-axial series
+[5/530] exam_0005
+SKIP exam_0006 32 Non-axial series
+SKIP exam_0006 33 Non-axial series
+SKIP exam_0006 34 Non-axial series
+[6/530] exam_0006
+SKIP exam_0007 39 Non-axial series
+SKIP exam_0007 40 Non-axial series
+[7/530] exam_0007
+SKIP exam_0008 43 Non-axial series
+SKIP exam_0008 44 Non-axial series
+SKIP exam_0008 45 Non-axial series
+[8/530] exam_0008
+ERROR exam_0009 46 Duplicate or irregular slice positions: n=23, median=5.000, min=5.000, max=35.000 mm
+ERROR exam_0009 47 Duplicate or irregular slice positions: n=136, median=0.800, min=0.800, max=5.600 mm
+ERROR exam_0009 48 Duplicate or irregular slice positions: n=22, median=4.535, min=4.535, max=31.746 mm
+SKIP exam_0009 49 Non-axial series
+SKIP exam_0009 50 Non-axial series
+[9/530] exam_0009
+SKIP exam_0010 53 Non-axial series
+SKIP exam_0010 54 Non-axial series
+[10/530] exam_0010
+SKIP exam_0011 58 Non-axial series
+SKIP exam_0011 59 Non-axial series
+SKIP exam_0011 60 Non-axial series
+[11/530] exam_0011
+SKIP exam_0012 63 Non-axial series
+SKIP exam_0012 64 Non-axial series
+SKIP exam_0012 65 Non-axial series
+[12/530] exam_0012
+SKIP exam_0013 68 Non-axial series
+SKIP exam_0013 69 Non-axial series
+SKIP exam_0013 70 Non-axial series
+[13/530] exam_0013
+SKIP exam_0014 73 Non-axial series
+SKIP exam_0014 74 Non-axial series
+SKIP exam_0014 75 Non-axial series
+[14/530] exam_0014
+SKIP exam_0015 78 Non-axial series
+SKIP exam_0015 79 Non-axial series
+SKIP exam_0015 80 Non-axial series
+[15/530] exam_0015
+SKIP exam_0016 83 Non-axial series
+SKIP exam_0016 84 Non-axial series
+SKIP exam_0016 85 Non-axial series
+[16/530] exam_0016
+SKIP exam_0017 88 Non-axial series
+SKIP exam_0017 89 Non-axial series
+SKIP exam_0017 90 Non-axial series
+[17/530] exam_0017
+SKIP exam_0018 93 Non-axial series
+SKIP exam_0018 94 Non-axial series
+SKIP exam_0018 95 Non-axial series
+[18/530] exam_0018
+SKIP exam_0019 98 Non-axial series
+SKIP exam_0019 99 Non-axial series
+SKIP exam_0019 100 Non-axial series
+[19/530] exam_0019
+SKIP exam_0020 103 Non-axial series
+SKIP exam_0020 104 Non-axial series
+SKIP exam_0020 105 Non-axial series
+[20/530] exam_0020
+SKIP exam_0021 108 Non-axial series
+SKIP exam_0021 109 Non-axial series
+SKIP exam_0021 110 Non-axial series
+[21/530] exam_0021
+SKIP exam_0022 113 Non-axial series
+SKIP exam_0022 114 Non-axial series
+SKIP exam_0022 115 Non-axial series
+SKIP exam_0022 116 Non-axial series
+SKIP exam_0022 117 Non-axial series
+[22/530] exam_0022
+SKIP exam_0023 120 Non-axial series
+SKIP exam_0023 121 Non-axial series
+SKIP exam_0023 122 Non-axial series
+[23/530] exam_0023
+SKIP exam_0024 125 Non-axial series
+SKIP exam_0024 126 Non-axial series
+SKIP exam_0024 127 Non-axial series
+SKIP exam_0024 128 Non-axial series
+SKIP exam_0024 131 Non-axial series
+SKIP exam_0024 132 Non-axial series
+SKIP exam_0024 133 Non-axial series
+SKIP exam_0024 134 Non-axial series
+[24/530] exam_0024
+SKIP exam_0025 137 Non-axial series
+SKIP exam_0025 138 Non-axial series
+SKIP exam_0025 139 Non-axial series
+[25/530] exam_0025
+SKIP exam_0026 142 Non-axial series
+SKIP exam_0026 143 Non-axial series
+SKIP exam_0026 144 Non-axial series
+[26/530] exam_0026
+SKIP exam_0027 147 Non-axial series
+SKIP exam_0027 148 Non-axial series
+SKIP exam_0027 149 Non-axial series
+[27/530] exam_0027
+SKIP exam_0028 152 Non-axial series
+SKIP exam_0028 153 Non-axial series
+SKIP exam_0028 154 Non-axial series
+[28/530] exam_0028
+SKIP exam_0029 157 Non-axial series
+SKIP exam_0029 158 Non-axial series
+SKIP exam_0029 159 Non-axial series
+[29/530] exam_0029
+SKIP exam_0030 162 Non-axial series
+SKIP exam_0030 163 Non-axial series
+SKIP exam_0030 164 Non-axial series
+[30/530] exam_0030
+SKIP exam_0031 167 Non-axial series
+SKIP exam_0031 168 Non-axial series
+SKIP exam_0031 169 Non-axial series
+[31/530] exam_0031
+SKIP exam_0032 172 Non-axial series
+SKIP exam_0032 173 Non-axial series
+SKIP exam_0032 174 Non-axial series
+SKIP exam_0032 175 Non-axial series
+[32/530] exam_0032
+SKIP exam_0033 179 Non-axial series
+SKIP exam_0033 180 Non-axial series
+SKIP exam_0033 181 Non-axial series
+[33/530] exam_0033
+SKIP exam_0034 184 Non-axial series
+SKIP exam_0034 185 Non-axial series
+SKIP exam_0034 186 Non-axial series
+[34/530] exam_0034
+SKIP exam_0035 189 Non-axial series
+SKIP exam_0035 190 Non-axial series
+SKIP exam_0035 191 Non-axial series
+[35/530] exam_0035
+SKIP exam_0036 194 Non-axial series
+SKIP exam_0036 195 Non-axial series
+SKIP exam_0036 196 Non-axial series
+[36/530] exam_0036
+SKIP exam_0037 199 Non-axial series
+SKIP exam_0037 200 Non-axial series
+SKIP exam_0037 201 Non-axial series
+[37/530] exam_0037
+SKIP exam_0038 204 Non-axial series
+SKIP exam_0038 205 Non-axial series
+SKIP exam_0038 206 Non-axial series
+[38/530] exam_0038
+SKIP exam_0039 209 Non-axial series
+SKIP exam_0039 210 Non-axial series
+SKIP exam_0039 211 Non-axial series
+[39/530] exam_0039
+SKIP exam_0040 214 Non-axial series
+SKIP exam_0040 215 Non-axial series
+SKIP exam_0040 216 Non-axial series
+[40/530] exam_0040
+SKIP exam_0041 219 Non-axial series
+SKIP exam_0041 220 Non-axial series
+SKIP exam_0041 221 Non-axial series
+SKIP exam_0041 222 Non-axial series
+SKIP exam_0041 223 Non-axial series
+[41/530] exam_0041
+SKIP exam_0042 226 Non-axial series
+SKIP exam_0042 227 Non-axial series
+SKIP exam_0042 228 Non-axial series
+SKIP exam_0042 229 Non-axial series
+SKIP exam_0042 230 Non-axial series
+[42/530] exam_0042
+SKIP exam_0043 233 Non-axial series
+SKIP exam_0043 234 Non-axial series
+SKIP exam_0043 235 Non-axial series
+[43/530] exam_0043
+SKIP exam_0044 238 Non-axial series
+SKIP exam_0044 239 Non-axial series
+SKIP exam_0044 240 Non-axial series
+SKIP exam_0044 241 Non-axial series
+[44/530] exam_0044
+SKIP exam_0045 580 Non-axial series
+SKIP exam_0045 581 Non-axial series
+[45/530] exam_0045
+SKIP exam_0046 585 Non-axial series
+SKIP exam_0046 586 Non-axial series
+[46/530] exam_0046
+SKIP exam_0047 593 Non-axial series
+SKIP exam_0047 594 Non-axial series
+SKIP exam_0047 596 Non-axial series
+SKIP exam_0047 597 Non-axial series
+[47/530] exam_0047
+SKIP exam_0048 602 Non-axial series
+SKIP exam_0048 603 Non-axial series
+SKIP exam_0048 604 Non-axial series
+[48/530] exam_0048
+SKIP exam_0049 610 Non-axial series
+SKIP exam_0049 611 Non-axial series
+SKIP exam_0049 614 Non-axial series
+SKIP exam_0049 615 Non-axial series
+[49/530] exam_0049
+SKIP exam_0050 621 Non-axial series
+SKIP exam_0050 622 Non-axial series
+SKIP exam_0050 625 Non-axial series
+SKIP exam_0050 626 Non-axial series
+[50/530] exam_0050
+SKIP exam_0051 631 Non-axial series
+SKIP exam_0051 632 Non-axial series
+SKIP exam_0051 635 Non-axial series
+SKIP exam_0051 636 Non-axial series
+[51/530] exam_0051
+SKIP exam_0052 642 Non-axial series
+SKIP exam_0052 643 Non-axial series
+SKIP exam_0052 648 Non-axial series
+SKIP exam_0052 649 Non-axial series
+[52/530] exam_0052
+SKIP exam_0053 652 Non-axial series
+SKIP exam_0053 653 Non-axial series
+SKIP exam_0053 657 Non-axial series
+SKIP exam_0053 658 Non-axial series
+SKIP exam_0053 662 Non-axial series
+SKIP exam_0053 663 Non-axial series
+[53/530] exam_0053
+SKIP exam_0054 669 Non-axial series
+SKIP exam_0054 670 Non-axial series
+SKIP exam_0054 673 Non-axial series
+SKIP exam_0054 674 Non-axial series
+[54/530] exam_0054
+SKIP exam_0055 677 Non-axial series
+SKIP exam_0055 678 Non-axial series
+[55/530] exam_0055
+SKIP exam_0056 685 Non-axial series
+SKIP exam_0056 686 Non-axial series
+[56/530] exam_0056
+SKIP exam_0057 689 Non-axial series
+SKIP exam_0057 690 Non-axial series
+[57/530] exam_0057
+SKIP exam_0058 694 Non-axial series
+SKIP exam_0058 695 Non-axial series
+[58/530] exam_0058
+SKIP exam_0059 698 Non-axial series
+SKIP exam_0059 699 Non-axial series
+[59/530] exam_0059
+SKIP exam_0060 703 Non-axial series
+[60/530] exam_0060
+SKIP exam_0061 708 Non-axial series
+SKIP exam_0061 709 Non-axial series
+[61/530] exam_0061
+SKIP exam_0062 712 Non-axial series
+SKIP exam_0062 713 Non-axial series
+[62/530] exam_0062
+SKIP exam_0063 716 Non-axial series
+SKIP exam_0063 717 Non-axial series
+[63/530] exam_0063
+SKIP exam_0064 720 Non-axial series
+SKIP exam_0064 721 Non-axial series
+[64/530] exam_0064
+SKIP exam_0065 724 Non-axial series
+SKIP exam_0065 725 Non-axial series
+[65/530] exam_0065
+SKIP exam_0066 731 Non-axial series
+SKIP exam_0066 732 Non-axial series
+SKIP exam_0066 735 Non-axial series
+SKIP exam_0066 736 Non-axial series
+[66/530] exam_0066
+[67/530] exam_0067
+SKIP exam_0068 771 Non-axial series
+SKIP exam_0068 772 Non-axial series
+[68/530] exam_0068
+SKIP exam_0069 779 Non-axial series
+SKIP exam_0069 780 Non-axial series
+[69/530] exam_0069
+SKIP exam_0070 785 Non-axial series
+SKIP exam_0070 786 Non-axial series
+[70/530] exam_0070
+SKIP exam_0071 798 Non-axial series
+SKIP exam_0071 799 Non-axial series
+[71/530] exam_0071
+SKIP exam_0072 804 Non-axial series
+SKIP exam_0072 805 Non-axial series
+[72/530] exam_0072
+SKIP exam_0073 813 Non-axial series
+SKIP exam_0073 814 Non-axial series
+[73/530] exam_0073
+SKIP exam_0074 826 Non-axial series
+SKIP exam_0074 827 Non-axial series
+[74/530] exam_0074
+SKIP exam_0075 833 Non-axial series
+SKIP exam_0075 834 Non-axial series
+[75/530] exam_0075
+SKIP exam_0076 839 Non-axial series
+SKIP exam_0076 840 Non-axial series
+[76/530] exam_0076
+SKIP exam_0077 846 Non-axial series
+SKIP exam_0077 847 Non-axial series
+[77/530] exam_0077
+SKIP exam_0078 852 Non-axial series
+SKIP exam_0078 853 Non-axial series
+[78/530] exam_0078
+SKIP exam_0079 858 Non-axial series
+SKIP exam_0079 859 Non-axial series
+[79/530] exam_0079
+SKIP exam_0080 865 Non-axial series
+SKIP exam_0080 866 Non-axial series
+SKIP exam_0080 869 Non-axial series
+SKIP exam_0080 870 Non-axial series
+[80/530] exam_0080
+SKIP exam_0081 875 Non-axial series
+SKIP exam_0081 876 Non-axial series
+[81/530] exam_0081
+SKIP exam_0082 881 Non-axial series
+SKIP exam_0082 882 Non-axial series
+[82/530] exam_0082
+SKIP exam_0083 887 Non-axial series
+SKIP exam_0083 888 Non-axial series
+[83/530] exam_0083
+SKIP exam_0084 893 Non-axial series
+SKIP exam_0084 894 Non-axial series
+[84/530] exam_0084
+SKIP exam_0085 899 Non-axial series
+SKIP exam_0085 900 Non-axial series
+[85/530] exam_0085
+SKIP exam_0086 905 Non-axial series
+SKIP exam_0086 906 Non-axial series
+[86/530] exam_0086
+SKIP exam_0087 911 Non-axial series
+SKIP exam_0087 912 Non-axial series
+[87/530] exam_0087
+SKIP exam_0088 917 Non-axial series
+SKIP exam_0088 918 Non-axial series
+[88/530] exam_0088
+SKIP exam_0089 923 Non-axial series
+SKIP exam_0089 924 Non-axial series
+[89/530] exam_0089
+SKIP exam_0090 929 Non-axial series
+SKIP exam_0090 930 Non-axial series
+[90/530] exam_0090
+SKIP exam_0091 935 Non-axial series
+SKIP exam_0091 936 Non-axial series
+[91/530] exam_0091
+SKIP exam_0092 941 Non-axial series
+SKIP exam_0092 942 Non-axial series
+[92/530] exam_0092
+SKIP exam_0093 949 Non-axial series
+SKIP exam_0093 950 Non-axial series
+[93/530] exam_0093
+SKIP exam_0094 954 Non-axial series
+SKIP exam_0094 955 Non-axial series
+[94/530] exam_0094
+SKIP exam_0095 966 Non-axial series
+SKIP exam_0095 967 Non-axial series
+[95/530] exam_0095
+SKIP exam_0096 972 Non-axial series
+SKIP exam_0096 973 Non-axial series
+[96/530] exam_0096
+SKIP exam_0097 978 Non-axial series
+SKIP exam_0097 979 Non-axial series
+[97/530] exam_0097
+SKIP exam_0098 985 Non-axial series
+SKIP exam_0098 987 Non-axial series
+[98/530] exam_0098
+SKIP exam_0099 992 Non-axial series
+SKIP exam_0099 993 Non-axial series
+[99/530] exam_0099
+SKIP exam_0100 998 Non-axial series
+SKIP exam_0100 999 Non-axial series
+SKIP exam_0100 1000 Non-axial series
+SKIP exam_0100 1001 Non-axial series
+[100/530] exam_0100
+SKIP exam_0101 1007 Non-axial series
+SKIP exam_0101 1008 Non-axial series
+SKIP exam_0101 1010 Non-axial series
+SKIP exam_0101 1011 Non-axial series
+[101/530] exam_0101
+SKIP exam_0102 1016 Non-axial series
+SKIP exam_0102 1017 Non-axial series
+SKIP exam_0102 1018 Non-axial series
+SKIP exam_0102 1019 Non-axial series
+[102/530] exam_0102
+SKIP exam_0103 1024 Non-axial series
+SKIP exam_0103 1025 Non-axial series
+SKIP exam_0103 1030 Non-axial series
+SKIP exam_0103 1031 Non-axial series
+SKIP exam_0103 1033 Non-axial series
+SKIP exam_0103 1034 Non-axial series
+SKIP exam_0103 1036 Non-axial series
+SKIP exam_0103 1037 Non-axial series
+[103/530] exam_0103
+SKIP exam_0104 1042 Non-axial series
+SKIP exam_0104 1043 Non-axial series
+[104/530] exam_0104
+SKIP exam_0105 1051 Non-axial series
+SKIP exam_0105 1052 Non-axial series
+SKIP exam_0105 1055 Non-axial series
+SKIP exam_0105 1056 Non-axial series
+[105/530] exam_0105
+SKIP exam_0106 1061 Non-axial series
+SKIP exam_0106 1062 Non-axial series
+SKIP exam_0106 1063 Non-axial series
+SKIP exam_0106 1064 Non-axial series
+[106/530] exam_0106
+SKIP exam_0107 1069 Non-axial series
+SKIP exam_0107 1070 Non-axial series
+SKIP exam_0107 1071 Non-axial series
+SKIP exam_0107 1072 Non-axial series
+[107/530] exam_0107
+SKIP exam_0108 1078 Non-axial series
+SKIP exam_0108 1079 Non-axial series
+SKIP exam_0108 1080 Non-axial series
+SKIP exam_0108 1081 Non-axial series
+[108/530] exam_0108
+SKIP exam_0109 1086 Non-axial series
+[109/530] exam_0109
+SKIP exam_0110 1093 Non-axial series
+SKIP exam_0110 1094 Non-axial series
+SKIP exam_0110 1095 Non-axial series
+SKIP exam_0110 1096 Non-axial series
+[110/530] exam_0110
+SKIP exam_0111 1101 Non-axial series
+SKIP exam_0111 1103 Non-axial series
+SKIP exam_0111 1104 Non-axial series
+SKIP exam_0111 1105 Non-axial series
+[111/530] exam_0111
+SKIP exam_0112 1111 Non-axial series
+SKIP exam_0112 1112 Non-axial series
+[112/530] exam_0112
+SKIP exam_0113 1118 Non-axial series
+SKIP exam_0113 1119 Non-axial series
+[113/530] exam_0113
+SKIP exam_0114 1125 Non-axial series
+SKIP exam_0114 1126 Non-axial series
+SKIP exam_0114 1127 Non-axial series
+SKIP exam_0114 1128 Non-axial series
+[114/530] exam_0114
+SKIP exam_0115 1133 Non-axial series
+SKIP exam_0115 1134 Non-axial series
+SKIP exam_0115 1135 Non-axial series
+SKIP exam_0115 1136 Non-axial series
+[115/530] exam_0115
+SKIP exam_0116 1141 Non-axial series
+SKIP exam_0116 1142 Non-axial series
+[116/530] exam_0116
+SKIP exam_0117 1147 Non-axial series
+SKIP exam_0117 1148 Non-axial series
+[117/530] exam_0117
+SKIP exam_0118 1153 Non-axial series
+SKIP exam_0118 1154 Non-axial series
+SKIP exam_0118 1155 Non-axial series
+SKIP exam_0118 1156 Non-axial series
+[118/530] exam_0118
+SKIP exam_0119 1162 Non-axial series
+SKIP exam_0119 1163 Non-axial series
+SKIP exam_0119 1168 Non-axial series
+SKIP exam_0119 1169 Non-axial series
+SKIP exam_0119 1171 Non-axial series
+SKIP exam_0119 1172 Non-axial series
+SKIP exam_0119 1173 Non-axial series
+SKIP exam_0119 1174 Non-axial series
+SKIP exam_0119 1176 Non-axial series
+SKIP exam_0119 1177 Non-axial series
+[119/530] exam_0119
+SKIP exam_0120 1182 Non-axial series
+SKIP exam_0120 1183 Non-axial series
+SKIP exam_0120 1184 Non-axial series
+SKIP exam_0120 1185 Non-axial series
+[120/530] exam_0120
+SKIP exam_0121 1190 Non-axial series
+SKIP exam_0121 1191 Non-axial series
+SKIP exam_0121 1192 Non-axial series
+SKIP exam_0121 1193 Non-axial series
+[121/530] exam_0121
+SKIP exam_0122 1198 Non-axial series
+SKIP exam_0122 1199 Non-axial series
+SKIP exam_0122 1205 Non-axial series
+SKIP exam_0122 1206 Non-axial series
+SKIP exam_0122 1207 Non-axial series
+[122/530] exam_0122
+SKIP exam_0123 1213 Non-axial series
+SKIP exam_0123 1215 Non-axial series
+SKIP exam_0123 1217 Non-axial series
+SKIP exam_0123 1218 Non-axial series
+SKIP exam_0123 1219 Non-axial series
+SKIP exam_0123 1220 Non-axial series
+SKIP exam_0123 1221 Non-axial series
+SKIP exam_0123 1222 Non-axial series
+[123/530] exam_0123
+SKIP exam_0124 1227 Non-axial series
+SKIP exam_0124 1228 Non-axial series
+SKIP exam_0124 1229 Non-axial series
+SKIP exam_0124 1230 Non-axial series
+[124/530] exam_0124
+SKIP exam_0125 1236 Non-axial series
+SKIP exam_0125 1237 Non-axial series
+SKIP exam_0125 1238 Non-axial series
+SKIP exam_0125 1239 Non-axial series
+[125/530] exam_0125
+SKIP exam_0126 1245 Non-axial series
+SKIP exam_0126 1247 Non-axial series
+SKIP exam_0126 1249 Non-axial series
+SKIP exam_0126 1250 Non-axial series
+[126/530] exam_0126
+SKIP exam_0127 1256 Non-axial series
+SKIP exam_0127 1257 Non-axial series
+SKIP exam_0127 1258 Non-axial series
+SKIP exam_0127 1259 Non-axial series
+[127/530] exam_0127
+SKIP exam_0128 1264 Non-axial series
+SKIP exam_0128 1265 Non-axial series
+[128/530] exam_0128
+SKIP exam_0129 1271 Non-axial series
+SKIP exam_0129 1272 Non-axial series
+SKIP exam_0129 1273 Non-axial series
+SKIP exam_0129 1274 Non-axial series
+[129/530] exam_0129
+SKIP exam_0130 1279 Non-axial series
+SKIP exam_0130 1280 Non-axial series
+[130/530] exam_0130
+SKIP exam_0131 1285 Non-axial series
+SKIP exam_0131 1286 Non-axial series
+[131/530] exam_0131
+SKIP exam_0132 1291 Non-axial series
+SKIP exam_0132 1292 Non-axial series
+SKIP exam_0132 1293 Non-axial series
+SKIP exam_0132 1294 Non-axial series
+[132/530] exam_0132
+SKIP exam_0133 1299 Non-axial series
+SKIP exam_0133 1300 Non-axial series
+SKIP exam_0133 1301 Non-axial series
+SKIP exam_0133 1302 Non-axial series
+[133/530] exam_0133
+SKIP exam_0134 1307 Non-axial series
+SKIP exam_0134 1308 Non-axial series
+[134/530] exam_0134
+SKIP exam_0135 1314 Non-axial series
+SKIP exam_0135 1315 Non-axial series
+[135/530] exam_0135
+SKIP exam_0136 1320 Non-axial series
+SKIP exam_0136 1321 Non-axial series
+[136/530] exam_0136
+SKIP exam_0137 1327 Non-axial series
+SKIP exam_0137 1328 Non-axial series
+[137/530] exam_0137
+SKIP exam_0138 1333 Non-axial series
+SKIP exam_0138 1334 Non-axial series
+SKIP exam_0138 1335 Non-axial series
+SKIP exam_0138 1336 Non-axial series
+[138/530] exam_0138
+SKIP exam_0139 1342 Non-axial series
+SKIP exam_0139 1343 Non-axial series
+[139/530] exam_0139
+SKIP exam_0140 1348 Non-axial series
+SKIP exam_0140 1349 Non-axial series
+SKIP exam_0140 1350 Non-axial series
+SKIP exam_0140 1351 Non-axial series
+[140/530] exam_0140
+SKIP exam_0141 1356 Non-axial series
+SKIP exam_0141 1357 Non-axial series
+SKIP exam_0141 1358 Non-axial series
+SKIP exam_0141 1359 Non-axial series
+[141/530] exam_0141
+SKIP exam_0142 1364 Non-axial series
+SKIP exam_0142 1365 Non-axial series
+[142/530] exam_0142
+SKIP exam_0143 1370 Non-axial series
+SKIP exam_0143 1371 Non-axial series
+SKIP exam_0143 1372 Non-axial series
+SKIP exam_0143 1373 Non-axial series
+[143/530] exam_0143
+SKIP exam_0144 1377 Non-axial series
+SKIP exam_0144 1378 Non-axial series
+SKIP exam_0144 1380 Non-axial series
+SKIP exam_0144 1381 Non-axial series
+[144/530] exam_0144
+SKIP exam_0145 1386 Non-axial series
+SKIP exam_0145 1387 Non-axial series
+SKIP exam_0145 1388 Non-axial series
+SKIP exam_0145 1389 Non-axial series
+[145/530] exam_0145
+SKIP exam_0146 1395 Non-axial series
+SKIP exam_0146 1396 Non-axial series
+SKIP exam_0146 1399 Non-axial series
+SKIP exam_0146 1400 Non-axial series
+[146/530] exam_0146
+[147/530] exam_0147
+SKIP exam_0148 1416 Non-axial series
+SKIP exam_0148 1417 Non-axial series
+SKIP exam_0148 1418 Non-axial series
+SKIP exam_0148 1419 Non-axial series
+[148/530] exam_0148
+SKIP exam_0149 1424 Non-axial series
+SKIP exam_0149 1425 Non-axial series
+SKIP exam_0149 1427 Non-axial series
+[149/530] exam_0149
+SKIP exam_0150 1434 Non-axial series
+SKIP exam_0150 1435 Non-axial series
+SKIP exam_0150 1436 Non-axial series
+SKIP exam_0150 1438 Non-axial series
+[150/530] exam_0150
+SKIP exam_0151 1443 Non-axial series
+SKIP exam_0151 1444 Non-axial series
+[151/530] exam_0151
+SKIP exam_0152 1449 Non-axial series
+SKIP exam_0152 1450 Non-axial series
+SKIP exam_0152 1451 Non-axial series
+SKIP exam_0152 1452 Non-axial series
+[152/530] exam_0152
+SKIP exam_0153 1457 Non-axial series
+SKIP exam_0153 1458 Non-axial series
+[153/530] exam_0153
+[154/530] exam_0154
+SKIP exam_0155 1472 Non-axial series
+SKIP exam_0155 1473 Non-axial series
+SKIP exam_0155 1474 Non-axial series
+SKIP exam_0155 1475 Non-axial series
+[155/530] exam_0155
+SKIP exam_0156 1480 Non-axial series
+SKIP exam_0156 1481 Non-axial series
+SKIP exam_0156 1484 Non-axial series
+SKIP exam_0156 1485 Non-axial series
+[156/530] exam_0156
+[157/530] exam_0157
+[158/530] exam_0158
+[159/530] exam_0159
+[160/530] exam_0160
+[161/530] exam_0161
+[162/530] exam_0162
+[163/530] exam_0163
+[164/530] exam_0164
+[165/530] exam_0165
+[166/530] exam_0166
+[167/530] exam_0167
+[168/530] exam_0168
+[169/530] exam_0169
+[170/530] exam_0170
+[171/530] exam_0171
+[172/530] exam_0172
+[173/530] exam_0173
+[174/530] exam_0174
+[175/530] exam_0175
+[176/530] exam_0176
+[177/530] exam_0177
+[178/530] exam_0178
+[179/530] exam_0179
+[180/530] exam_0180
+[181/530] exam_0181
+[182/530] exam_0182
+[183/530] exam_0183
+[184/530] exam_0184
+[185/530] exam_0185
+[186/530] exam_0186
+[187/530] exam_0187
+[188/530] exam_0188
+[189/530] exam_0189
+[190/530] exam_0190
+[191/530] exam_0191
+[192/530] exam_0192
+[193/530] exam_0193
+[194/530] exam_0194
+[195/530] exam_0195
+[196/530] exam_0196
+[197/530] exam_0197
+[198/530] exam_0198
+[199/530] exam_0199
+[200/530] exam_0200
+[201/530] exam_0201
+[202/530] exam_0202
+[203/530] exam_0203
+[204/530] exam_0204
+[205/530] exam_0205
+[206/530] exam_0206
+[207/530] exam_0207
+[208/530] exam_0208
+[209/530] exam_0209
+[210/530] exam_0210
+[211/530] exam_0211
+[212/530] exam_0212
+[213/530] exam_0213
+[214/530] exam_0214
+[215/530] exam_0215
+[216/530] exam_0216
+[217/530] exam_0217
+[218/530] exam_0218
+[219/530] exam_0219
+[220/530] exam_0220
+[221/530] exam_0221
+[222/530] exam_0222
+[223/530] exam_0223
+[224/530] exam_0224
+[225/530] exam_0225
+[226/530] exam_0226
+[227/530] exam_0227
+[228/530] exam_0228
+[229/530] exam_0229
+[230/530] exam_0230
+[231/530] exam_0231
+[232/530] exam_0232
+[233/530] exam_0233
+[234/530] exam_0234
+[235/530] exam_0235
+[236/530] exam_0236
+[237/530] exam_0237
+[238/530] exam_0238
+[239/530] exam_0239
+[240/530] exam_0240
+[241/530] exam_0241
+[242/530] exam_0242
+[243/530] exam_0243
+[244/530] exam_0244
+[245/530] exam_0245
+[246/530] exam_0246
+[247/530] exam_0247
+[248/530] exam_0248
+[249/530] exam_0249
+[250/530] exam_0250
+[251/530] exam_0251
+[252/530] exam_0252
+[253/530] exam_0253
+[254/530] exam_0254
+[255/530] exam_0255
+[256/530] exam_0256
+[257/530] exam_0257
+[258/530] exam_0258
+[259/530] exam_0259
+[260/530] exam_0260
+[261/530] exam_0261
+[262/530] exam_0262
+[263/530] exam_0263
+[264/530] exam_0264
+[265/530] exam_0265
+[266/530] exam_0266
+[267/530] exam_0267
+[268/530] exam_0268
+[269/530] exam_0269
+[270/530] exam_0270
+[271/530] exam_0271
+[272/530] exam_0272
+[273/530] exam_0273
+[274/530] exam_0274
+[275/530] exam_0275
+[276/530] exam_0276
+[277/530] exam_0277
+[278/530] exam_0278
+[279/530] exam_0279
+[280/530] exam_0280
+[281/530] exam_0281
+[282/530] exam_0282
+[283/530] exam_0283
+[284/530] exam_0284
+[285/530] exam_0285
+[286/530] exam_0286
+[287/530] exam_0287
+[288/530] exam_0288
+[289/530] exam_0289
+[290/530] exam_0290
+[291/530] exam_0291
+[292/530] exam_0292
+[293/530] exam_0293
+[294/530] exam_0294
+[295/530] exam_0295
+[296/530] exam_0296
+[297/530] exam_0297
+[298/530] exam_0298
+[299/530] exam_0299
+[300/530] exam_0300
+[301/530] exam_0301
+[302/530] exam_0302
+[303/530] exam_0303
+[304/530] exam_0304
+[305/530] exam_0305
+[306/530] exam_0306
+[307/530] exam_0307
+[308/530] exam_0308
+[309/530] exam_0309
+[310/530] exam_0310
+[311/530] exam_0311
+[312/530] exam_0312
+[313/530] exam_0313
+[314/530] exam_0314
+[315/530] exam_0315
+[316/530] exam_0316
+[317/530] exam_0317
+[318/530] exam_0318
+[319/530] exam_0319
+[320/530] exam_0320
+[321/530] exam_0321
+[322/530] exam_0322
+[323/530] exam_0323
+[324/530] exam_0324
+[325/530] exam_0325
+[326/530] exam_0326
+[327/530] exam_0327
+[328/530] exam_0328
+[329/530] exam_0329
+[330/530] exam_0330
+[331/530] exam_0331
+[332/530] exam_0332
+[333/530] exam_0333
+[334/530] exam_0334
+[335/530] exam_0335
+[336/530] exam_0336
+[337/530] exam_0337
+[338/530] exam_0338
+[339/530] exam_0339
+[340/530] exam_0340
+[341/530] exam_0341
+[342/530] exam_0342
+[343/530] exam_0343
+[344/530] exam_0344
+[345/530] exam_0345
+[346/530] exam_0346
+[347/530] exam_0347
+[348/530] exam_0348
+[349/530] exam_0349
+[350/530] exam_0350
+[351/530] exam_0351
+[352/530] exam_0352
+[353/530] exam_0353
+[354/530] exam_0354
+[355/530] exam_0355
+[356/530] exam_0356
+[357/530] exam_0357
+[358/530] exam_0358
+[359/530] exam_0359
+[360/530] exam_0360
+[361/530] exam_0361
+[362/530] exam_0362
+[363/530] exam_0363
+[364/530] exam_0364
+[365/530] exam_0365
+[366/530] exam_0366
+[367/530] exam_0367
+[368/530] exam_0368
+[369/530] exam_0369
+[370/530] exam_0370
+[371/530] exam_0371
+[372/530] exam_0372
+[373/530] exam_0373
+[374/530] exam_0374
+[375/530] exam_0375
+[376/530] exam_0376
+[377/530] exam_0377
+[378/530] exam_0378
+[379/530] exam_0379
+[380/530] exam_0380
+[381/530] exam_0381
+[382/530] exam_0382
+[383/530] exam_0383
+[384/530] exam_0384
+[385/530] exam_0385
+[386/530] exam_0386
+[387/530] exam_0387
+[388/530] exam_0388
+[389/530] exam_0389
+[390/530] exam_0390
+[391/530] exam_0391
+[392/530] exam_0392
+[393/530] exam_0393
+[394/530] exam_0394
+[395/530] exam_0395
+[396/530] exam_0396
+[397/530] exam_0397
+[398/530] exam_0398
+[399/530] exam_0399
+[400/530] exam_0400
+[401/530] exam_0401
+[402/530] exam_0402
+[403/530] exam_0403
+[404/530] exam_0404
+[405/530] exam_0405
+[406/530] exam_0406
+[407/530] exam_0407
+[408/530] exam_0408
+[409/530] exam_0409
+[410/530] exam_0410
+[411/530] exam_0411
+[412/530] exam_0412
+[413/530] exam_0413
+[414/530] exam_0414
+[415/530] exam_0415
+[416/530] exam_0416
+[417/530] exam_0417
+[418/530] exam_0418
+[419/530] exam_0419
+[420/530] exam_0420
+[421/530] exam_0421
+[422/530] exam_0422
+[423/530] exam_0423
+[424/530] exam_0424
+[425/530] exam_0425
+[426/530] exam_0426
+[427/530] exam_0427
+[428/530] exam_0428
+[429/530] exam_0429
+[430/530] exam_0430
+[431/530] exam_0431
+[432/530] exam_0432
+[433/530] exam_0433
+[434/530] exam_0434
+[435/530] exam_0435
+[436/530] exam_0436
+[437/530] exam_0437
+[438/530] exam_0438
+[439/530] exam_0439
+[440/530] exam_0440
+[441/530] exam_0441
+[442/530] exam_0442
+[443/530] exam_0443
+[444/530] exam_0444
+[445/530] exam_0445
+[446/530] exam_0446
+[447/530] exam_0447
+[448/530] exam_0448
+[449/530] exam_0449
+[450/530] exam_0450
+[451/530] exam_0451
+[452/530] exam_0452
+[453/530] exam_0453
+[454/530] exam_0454
+[455/530] exam_0455
+[456/530] exam_0456
+[457/530] exam_0457
+[458/530] exam_0458
+[459/530] exam_0459
+[460/530] exam_0460
+[461/530] exam_0461
+[462/530] exam_0462
+[463/530] exam_0463
+[464/530] exam_0464
+[465/530] exam_0465
+[466/530] exam_0466
+[467/530] exam_0467
+[468/530] exam_0468
+[469/530] exam_0469
+[470/530] exam_0470
+[471/530] exam_0471
+[472/530] exam_0472
+[473/530] exam_0473
+[474/530] exam_0474
+[475/530] exam_0475
+[476/530] exam_0476
+[477/530] exam_0477
+[478/530] exam_0478
+[479/530] exam_0479
+[480/530] exam_0480
+[481/530] exam_0481
+[482/530] exam_0482
+[483/530] exam_0483
+[484/530] exam_0484
+[485/530] exam_0485
+[486/530] exam_0486
+[487/530] exam_0487
+[488/530] exam_0488
+[489/530] exam_0489
+[490/530] exam_0490
+[491/530] exam_0491
+[492/530] exam_0492
+[493/530] exam_0493
+[494/530] exam_0494
+[495/530] exam_0495
+[496/530] exam_0496
+[497/530] exam_0497
+[498/530] exam_0498
+[499/530] exam_0499
+[500/530] exam_0500
+[501/530] exam_0501
+[502/530] exam_0502
+[503/530] exam_0503
+[504/530] exam_0504
+[505/530] exam_0505
+[506/530] exam_0506
+[507/530] exam_0507
+[508/530] exam_0508
+[509/530] exam_0509
+[510/530] exam_0510
+[511/530] exam_0511
+[512/530] exam_0512
+[513/530] exam_0513
+[514/530] exam_0514
+[515/530] exam_0515
+[516/530] exam_0516
+[517/530] exam_0517
+[518/530] exam_0518
+[519/530] exam_0519
+[520/530] exam_0520
+[521/530] exam_0521
+[522/530] exam_0522
+[523/530] exam_0523
+[524/530] exam_0524
+[525/530] exam_0525
+[526/530] exam_0526
+[527/530] exam_0527
+[528/530] exam_0528
+[529/530] exam_0529
+[530/530] exam_0530
+Saved results/bgd_external

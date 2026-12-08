@@ -1,5 +1,6 @@
 import csv
 import json
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 import torch
@@ -37,8 +38,47 @@ def load_manifest(path):
     return rows
 
 
+@lru_cache(maxsize=4)
+def _read_nifti_cached(path):
+    import nibabel as nib
+    nii = nib.load(path)
+    if len(nii.shape) != 3:
+        raise ValueError(f'Expected 3D NIfTI: {path}, got {nii.shape}')
+    return np.asarray(nii.dataobj)
+
+
 def load_volume(path):
-    return np.load(path, mmap_mode='r')
+    """Read HU image or voxel-aligned mask in native array index order (H,W,D).
+
+    NIfTI affine is NOT applied to the array: masks must share the image grid.
+    For .nii.gz, nibabel decompresses on access; no disk conversion is performed.
+    """
+    path = str(path)
+    low = path.lower()
+    if low.endswith('.npy'):
+        return np.load(path, mmap_mode='r')
+    if low.endswith(('.nii', '.nii.gz')):
+        try:
+            import nibabel as nib
+        except ImportError as exc:
+            raise ImportError('NIfTI support requires: pip install nibabel') from exc
+        # Per-worker bounded RAM cache; avoids repeatedly decompressing .nii.gz.
+        # dataobj honours NIfTI slope/intercept (critical for calibrated CT HU).
+        return _read_nifti_cached(path)
+    raise ValueError(f'Unsupported volume extension: {path}')
+
+
+def verify_pair_geometry(image_path, mask_path, tolerance=1e-3):
+    """Reject inconsistent NIfTI grids instead of silently misaligning labels."""
+    if not (str(image_path).lower().endswith(('.nii', '.nii.gz')) and
+            str(mask_path).lower().endswith(('.nii', '.nii.gz'))):
+        return
+    import nibabel as nib
+    image = nib.load(str(image_path))
+    mask = nib.load(str(mask_path))
+    if image.shape != mask.shape or not np.allclose(
+            image.affine, mask.affine, rtol=0, atol=tolerance):
+        raise ValueError(f'Image/mask NIfTI grid mismatch: {image_path} / {mask_path}')
 
 
 def normalize_ct(image):
@@ -85,6 +125,7 @@ class SegmentationDataset(Dataset):
     def __getitem__(self, index):
         r = self.rows[index % len(self.rows)]
         rng = np.random.default_rng(self.seed + index) if self.aug is None else np.random.default_rng()
+        verify_pair_geometry(r['image'], r['mask'])
         img, mask = load_volume(r['image']), load_volume(r['mask'])
         if img.shape != mask.shape or img.ndim != 3:
             raise ValueError(f'Image/mask mismatch: {r["image"]}')
@@ -99,7 +140,9 @@ class SegmentationDataset(Dataset):
             'mask': torch.from_numpy(np.ascontiguousarray(target.transpose(2,0,1))).long(),
             'valid': torch.from_numpy(valid),
             'spacing_z': torch.tensor(r['spacing_z'], dtype=torch.float32),
-            'subtype': torch.tensor(STROKE_TYPES.get(r['subtype'], 0), dtype=torch.long)
+            'subtype': torch.tensor(STROKE_TYPES.get(r['subtype'], 0), dtype=torch.long),
+            'dataset': r.get('dataset', 'unknown'),
+            'patient_id': r['patient_id']
         }
 
 
@@ -145,3 +188,181 @@ def classification_collate(batch):
         valid[i,:d] = True
     return {'image': images, 'positions': positions, 'valid': valid,
             'label': torch.stack([x['label'] for x in batch])}
+
+
+# Classification-only data handling. SegmentationDataset/load_manifest/load_volume
+# above remain unchanged for the established segmentation workflow.
+def load_classification_manifest(path):
+    import os
+    with open(path, newline='') as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise ValueError('Empty classification manifest')
+    required = {'dataset', 'patient_id', 'image', 'subtype', 'split'}
+    if not required.issubset(rows[0]):
+        raise ValueError(f'Classification manifest missing: {required - set(rows[0])}')
+    root = Path(path).resolve().parent
+    assignments = {}
+    for row in rows:
+        image = Path(row['image'])
+        if not image.is_absolute():
+            image = image if image.exists() else root / image
+        row['image'] = str(image.resolve())
+        if not image.is_file():
+            raise FileNotFoundError(f'Classification CT not found: {image}')
+        row['subtype'] = row['subtype'].strip().lower()
+        if row['subtype'] not in ('normal', 'ischemic', 'hemorrhagic'):
+            raise ValueError(f'Invalid classification subtype: {row["subtype"]}')
+        if row['split'] not in ('train', 'val', 'test'):
+            raise ValueError(f'Invalid split: {row["split"]}')
+        key = (row['dataset'], row['patient_id'])
+        if key in assignments and assignments[key] != row['split']:
+            raise ValueError(f'Split leakage for {key}')
+        assignments[key] = row['split']
+    return rows
+
+
+def load_classification_volume(path):
+    """Return HU volume in H,W,D and NIfTI z-spacing, if available.
+
+    NIfTI array axes are used as stored (first two spatial axes and third z).
+    This assumes the files contain calibrated HU; verify before training.
+    """
+    path = str(path)
+    if path.lower().endswith('.npy'):
+        return np.load(path, mmap_mode='r'), None
+    if path.lower().endswith(('.nii', '.nii.gz')):
+        import nibabel as nib
+        nii = nib.load(path)
+        return load_volume(path), float(nii.header.get_zooms()[2])
+    if path.lower().endswith('.dcm'):
+        raise ValueError('DICOM series not supported in classification; convert series to NIfTI first')
+    raise ValueError(f'Unsupported CT format: {path}')
+
+
+def classification_patch_bag(volume, spacing_z, patch_size=256, depth=16,
+                             patches_per_scan=8, sampling='legacy', min_spacing_z=0.,
+                             training=False, rng=None):
+    """Shared classification-only sampling for train, validation and demo."""
+    if sampling not in ('legacy', 'adaptive') or not np.isfinite(min_spacing_z) or min_spacing_z < 0:
+        raise ValueError('Invalid classification sampling configuration')
+    if min(patch_size, depth, patches_per_scan) < 1 or volume.ndim != 3 or min(volume.shape) < 1:
+        raise ValueError('Invalid patch size or volume shape')
+    if not np.isfinite(spacing_z) or spacing_z <= 0:
+        raise ValueError('Invalid z spacing')
+    if sampling == 'legacy' and min_spacing_z != 0:
+        raise ValueError('Legacy sampling requires native spacing (0)')
+    rng = np.random.default_rng() if rng is None else rng
+    original_depth = volume.shape[2]
+    original_spacing = spacing_z
+    if sampling == 'adaptive' and 0 < spacing_z < min_spacing_z and original_depth > 1:
+        from scipy.ndimage import gaussian_filter1d, zoom
+        extent = (original_depth - 1) * spacing_z
+        new_depth = max(2, int(round(extent / min_spacing_z)) + 1)
+        if new_depth < original_depth:
+            ratio = (original_depth - 1) / (new_depth - 1)
+            sigma = 0.5 * np.sqrt(max(0., ratio**2 - 1.))
+            # Filter HU before windowing; preserve endpoint slice centres.
+            volume = gaussian_filter1d(np.asarray(volume, dtype=np.float32), sigma,
+                                       axis=2, mode='nearest')
+            volume = zoom(volume, (1., 1., new_depth / original_depth),
+                          order=1, mode='nearest', prefilter=False, grid_mode=False)
+            spacing_z = extent / (volume.shape[2] - 1)
+    h, w, d = volume.shape
+    def spatial_starts(n):
+        if n <= patch_size:
+            return [0, 0]
+        if n <= 2 * patch_size:
+            return [0, n - patch_size]
+        start = (n - 2 * patch_size) // 2
+        return [start, start + patch_size]
+    if sampling == 'adaptive':
+        zs = np.linspace(0, max(0, d-depth), max(1, (d+depth-1)//depth)).round().astype(int)
+        coords = [(y, x, int(z)) for z in zs for y in spatial_starts(h) for x in spatial_starts(w)]
+    else:
+        coords = list(_legacy_classification_coords(h, w, d, patch_size, depth,
+                                                   patches_per_scan, training, rng))
+    bag, pos, valid = [], [], []
+    for y0, x0, z0 in coords:
+        sub = np.asarray(volume[y0:y0+patch_size, x0:x0+patch_size, z0:z0+depth])
+        ph, pw, pd = sub.shape
+        sub = np.pad(sub, ((0,patch_size-ph),(0,patch_size-pw),(0,depth-pd)), constant_values=-100)
+        bag.append(torch.from_numpy(normalize_ct(sub).transpose(2,3,0,1).copy()))
+        pos.append(torch.tensor((z0 + np.arange(depth)) * spacing_z, dtype=torch.float32))
+        valid.append(torch.arange(depth) < pd)
+    return dict(image=torch.stack(bag), positions=torch.stack(pos), valid=torch.stack(valid),
+                original_slices=original_depth, sampled_slices=d,
+                original_spacing_z=float(original_spacing), sampled_spacing_z=float(spacing_z),
+                n_patches=len(coords))
+
+
+def _legacy_classification_coords(h, w, d, patch_size, depth, patches_per_scan, training, rng):
+    # Sample patch centres from a 2x2 grid, covering the brain rather than
+    # assigning the patient label to individual patches.
+    for j in range(patches_per_scan):
+        gy, gx = divmod(j % 4, 2)
+        cy = int((gy + 0.5) * h / 2)
+        cx = int((gx + 0.5) * w / 2)
+        if training:
+            cy += int(rng.integers(-max(1,h//16), max(2,h//16+1)))
+            cx += int(rng.integers(-max(1,w//16), max(2,w//16+1)))
+        y0 = int(np.clip(cy - patch_size // 2, 0, max(0, h-patch_size)))
+        x0 = int(np.clip(cx - patch_size // 2, 0, max(0, w-patch_size)))
+        # Spread depth windows over the volume; random jitter in training.
+        # For 8 patches: repeat each spatial quadrant at two depth bands.
+        # For 4 patches: retain legacy deterministic validation sampling.
+        # Uniform depth bands; for >=8 patches, each depth band sees all
+        # four spatial quadrants. For four patches, preserve four bands.
+        if patches_per_scan >= 8 and patches_per_scan % 4 == 0:
+            bands = patches_per_scan // 4
+            band = j // 4
+        else:
+            bands = patches_per_scan
+            band = j
+        z0 = round((band + 0.5) / bands * max(0, d-depth))
+        if training and d > depth:
+            z0 += int(rng.integers(-max(1,depth//4), max(2,depth//4+1)))
+        z0 = int(np.clip(z0, 0, max(0,d-depth)))
+        yield y0, x0, z0
+
+
+class MILClassificationDataset(Dataset):
+    """One patient/exam per item; spatially distributed patches with one label.
+
+    Deterministic validation, randomized train; never uses lesion masks.
+    """
+    def __init__(self, rows, split, patch=256, depth=16, patches_per_scan=4, seed=42,
+                 sampling="legacy", min_spacing_z=0.):
+        self.rows = [r for r in rows if r['split'] == split]
+        self.split, self.patch, self.depth = split, patch, depth
+        self.patches_per_scan, self.seed = patches_per_scan, seed
+        self.sampling, self.min_spacing_z = sampling, min_spacing_z
+        if patches_per_scan < 1:
+            raise ValueError('patches_per_scan must be >= 1')
+        if not self.rows:
+            raise ValueError(f'No classification scans in split={split}')
+
+    def __len__(self):
+        return len(self.rows)
+
+    def __getitem__(self, idx):
+        row = self.rows[idx]
+        volume, nifti_z = load_classification_volume(row['image'])
+        if volume.ndim != 3:
+            raise ValueError(f'Expected H,W,D for {row["image"]}, got {volume.shape}')
+        h, w, d = volume.shape
+        if min(h, w, d) < 1:
+            raise ValueError(f'Empty volume: {row["image"]}')
+        spacing_str = row.get('spacing_z', '')
+        if self.sampling == 'adaptive' and not spacing_str and nifti_z is None:
+            raise ValueError(f'Missing z spacing for {row["image"]}')
+        spacing_z = float(spacing_str) if spacing_str else (nifti_z or 1.0)
+        if not np.isfinite(spacing_z) or spacing_z <= 0:
+            raise ValueError(f'Invalid z spacing for {row["image"]}')
+        rng = np.random.default_rng() if self.split == 'train' else np.random.default_rng(self.seed + idx)
+        bag = classification_patch_bag(volume, spacing_z, self.patch, self.depth,
+                                       self.patches_per_scan, self.sampling, self.min_spacing_z,
+                                       self.split == 'train', rng)
+        return {**bag,
+                'label': torch.tensor({'normal':0,'ischemic':1,'hemorrhagic':2}[row['subtype']]),
+                'patient_id': row['patient_id'], 'dataset': row['dataset'], 'subtype': row['subtype']}

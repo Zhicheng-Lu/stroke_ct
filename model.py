@@ -1,4 +1,4 @@
-"""V3: pretrained 2D ResNet18 encoder, spacing-aware slice attention, U-Net decoder.
+"""pretrained 2D ResNet18 encoder, spacing-aware slice attention, U-Net decoder.
 Drop-in replacement for model.py; preserves StrokeTransformer's public interface.
 """
 import math
@@ -137,3 +137,88 @@ class StrokeTransformer(nn.Module):
 
 def lesion_volume_ml(mask, spacing_xy_mm, spacing_z_mm):
     return float(mask.sum()) * spacing_xy_mm ** 2 * spacing_z_mm / 1000.0
+
+
+class StrokeMILClassifier(nn.Module):
+    """Segmentation backbone with multi-scale, small-lesion-aware MIL.
+
+    Input [B,P,D,3,H,W]; output cls_logits and patch_attention.
+    Classification-specific weights do not alter the segmentation architecture.
+    """
+    def __init__(self, backbone, dim=256, finetune_layer4=False):
+        super().__init__()
+        self.backbone = backbone
+        # Backbone is permanently frozen; train() below also holds its
+        # BatchNorm and Transformer dropout in evaluation mode.
+        for parameter in self.backbone.parameters():
+            parameter.requires_grad_(False)
+        self.finetune_layer4 = finetune_layer4
+        if finetune_layer4:
+            for parameter in self.backbone.layer4.parameters():
+                parameter.requires_grad_(True)
+        # Local spatial maxima preserve focal signals lost by global averages.
+        self.local_fusion = nn.Sequential(
+            nn.LayerNorm(dim * 2), nn.Linear(dim * 2, dim),
+            nn.GELU(), nn.LayerNorm(dim))
+        self.attention = nn.Sequential(
+            nn.Linear(dim, 128), nn.Tanh(), nn.Linear(128, 1))
+        # Attention, max and mean bag statistics provide complementary signals.
+        self.head = nn.Sequential(
+            nn.LayerNorm(dim * 3), nn.Linear(dim * 3, 128),
+            nn.GELU(), nn.Dropout(0.0), nn.Linear(128, 3))
+
+    def train(self, mode=True):
+        super().train(mode)
+        self.backbone.eval()
+        return self
+
+    def _classification_chunk(self, x):
+        # Checkpoint the entire slice encoder and pool inside the checkpoint.
+        # Frozen prefix naturally has no graph; trainable stages retain gradients.
+        x = self.backbone.layer1(self.backbone.pool(self.backbone.stem(x)))
+        x = self.backbone.layer2(x)
+        x = self.backbone.layer3(x)
+        x = self.backbone.bottleneck(self.backbone.layer4(x))
+        return x.mean((-2, -1)), x.amax((-2, -1))
+
+    def forward(self, image, positions, valid):
+        b, patches, depth, channels, height, width = image.shape
+        embeddings = []
+        device = next(self.parameters()).device
+        # Enforce eval even if caller forgot to invoke model.eval()/train().
+        self.backbone.eval()
+        from torch.utils.checkpoint import checkpoint
+        spatial_trainable = any(p.requires_grad for name, p in self.backbone.named_parameters()
+                                if name.split('.')[0] in ('layer2', 'layer3', 'layer4', 'bottleneck'))
+        for patch_id in range(patches):
+            x = image[:, patch_id].reshape(b * depth, channels, height, width)
+            patch_pos = positions[:, patch_id].to(device)
+            patch_valid = valid[:, patch_id].to(device)
+            means, maxima = [], []
+            # Keep checkpoint inputs on CPU; transfer again during recomputation.
+            def encode(chunk):
+                return self._classification_chunk(chunk.to(device))
+            for chunk in x.split(self.backbone.chunk_size):
+                if self.training and spatial_trainable and torch.is_grad_enabled():
+                    mean, maximum = checkpoint(encode, chunk, use_reentrant=False)
+                else:
+                    mean, maximum = encode(chunk)
+                means.append(mean)
+                maxima.append(maximum)
+            spatial_mean = torch.cat(means, dim=0).reshape(b, depth, -1)
+            spatial_max = torch.cat(maxima, dim=0).reshape(b, depth, -1)
+            tokens = self.backbone.slice(
+                spatial_mean + self.backbone._positions(
+                    b, depth, device, positions=patch_pos),
+                src_key_padding_mask=~patch_valid)
+            v = patch_valid.unsqueeze(-1)
+            mean_token = (tokens * v).sum(1) / v.sum(1).clamp_min(1)
+            local_max = spatial_max.masked_fill(~patch_valid[:, :, None],
+                                                torch.finfo(spatial_max.dtype).min).amax(1)
+            embeddings.append(torch.cat((mean_token, local_max), dim=-1))
+        features = self.local_fusion(torch.stack(embeddings, dim=1))
+        weights = self.attention(features).softmax(dim=1)
+        attended = (features * weights).sum(1)
+        pooled = torch.cat((attended, features.amax(1), features.mean(1)), dim=-1)
+        return {'cls_logits': self.head(pooled),
+                'patch_attention': weights.squeeze(-1)}

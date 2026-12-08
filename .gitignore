@@ -27,6 +27,8 @@ figures/
 runs/
 logs/
 wandb/
+test_input/
+test_output/
 
 # Python
 __pycache__/
